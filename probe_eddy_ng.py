@@ -1479,7 +1479,7 @@ class ProbeEddy:
 
     # This is a mishmash of cmd_PROBE and cmd_PROBE_STATIC. This run_probe
     # is the old one, different than the scanning session run_probe.
-    def run_probe(self, gcmd=None):
+    def run_probe(self, gcmd=None, *args, **kwargs):
         z = self.params.home_trigger_height
         duration = 0.100
 
@@ -2224,7 +2224,7 @@ class ProbeEddyScanningProbe:
         start_time = time - self._sample_time / 2.0
         self._notes.append([start_time, time, th_pos])
 
-    def run_probe(self, gcmd):
+    def run_probe(self, gcmd, *args, **kwargs):
         th = self._toolhead
         th_pos = th.get_position()
 
